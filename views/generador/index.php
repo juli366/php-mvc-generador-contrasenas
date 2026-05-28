@@ -28,24 +28,30 @@
 
                         <?php
                         $opciones = [
-                            'mayusculas' => ['label' => 'Mayúsculas',  'ejemplo' => 'A–Z',       'icon' => 'bi-fonts',          'color' => 'primary'],
-                            'numeros'    => ['label' => 'Números',     'ejemplo' => '0–9',       'icon' => 'bi-123',            'color' => 'success'],
-                            'simbolos'   => ['label' => 'Símbolos',    'ejemplo' => '!@#$%',     'icon' => 'bi-asterisk',       'color' => 'warning'],
+                            'mayusculas' => ['label' => 'Mayúsculas', 'ejemplo' => 'A–Z',   'icon' => 'bi-fonts',    'color' => 'primary'],
+                            'numeros'    => ['label' => 'Números',    'ejemplo' => '0–9',   'icon' => 'bi-123',      'color' => 'success'],
+                            'simbolos'   => ['label' => 'Símbolos',   'ejemplo' => '!@#$%', 'icon' => 'bi-asterisk', 'color' => 'warning'],
                         ];
                         foreach ($opciones as $name => $op):
                             $checked = isset($_POST[$name]) || !isset($_POST['longitud']);
                         ?>
-                        <div class="form-check form-switch d-flex align-items-center gap-3 mb-3 p-3 bg-light rounded-3">
-                            <input class="form-check-input fs-5 mt-0" type="checkbox"
-                                   name="<?= $name ?>" id="<?= $name ?>"
-                                   <?= $checked ? 'checked' : '' ?>>
-                            <label class="form-check-label d-flex align-items-center gap-2 flex-grow-1" for="<?= $name ?>">
-                                <i class="bi <?= $op['icon'] ?> text-<?= $op['color'] ?> fs-5"></i>
+                        <div class="d-flex align-items-center justify-content-between mb-3 p-3 bg-light rounded-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-<?= $op['color'] ?> bg-<?= $op['color'] ?> bg-opacity-10"
+                                     style="width:40px;height:40px;flex-shrink:0;">
+                                    <i class="bi <?= $op['icon'] ?> fs-5"></i>
+                                </div>
                                 <div>
                                     <div class="fw-semibold"><?= $op['label'] ?></div>
                                     <div class="text-muted small"><?= $op['ejemplo'] ?></div>
                                 </div>
-                            </label>
+                            </div>
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input fs-5" type="checkbox"
+                                       name="<?= $name ?>" id="<?= $name ?>"
+                                       style="cursor:pointer;"
+                                       <?= $checked ? 'checked' : '' ?>>
+                            </div>
                         </div>
                         <?php endforeach; ?>
                     </div>
